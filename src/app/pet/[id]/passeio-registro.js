@@ -6,6 +6,7 @@ import { Screen } from '../../../components/ui/Screen';
 import { FormPasseio } from '../../../components/rotina/FormPasseio';
 import { usePet } from '../../../hooks/usePet';
 import { passeioService } from '../../../services/PasseioService';
+import { lembreteAvulsoService } from '../../../services/LembreteAvulsoService';
 
 /**
  * Registra um passeio que já aconteceu ou edita um do histórico (quando vem passeioId).
@@ -13,7 +14,12 @@ import { passeioService } from '../../../services/PasseioService';
  */
 export default function RegistroDePasseio() {
   const router = useRouter();
-  const { id, passeioId, data, hora, observacao } = useLocalSearchParams();
+  const { id, passeioId, data, hora, observacao, lembreteId } = useLocalSearchParams();
+  // Veio de um lembrete marcado como feito: ele só é concluído quando o registro é salvo.
+  const aoSalvar = () => {
+    if (lembreteId) lembreteAvulsoService.concluir(lembreteId);
+    router.back();
+  };
   const { pet, carregando } = usePet(id);
   const passeio = useMemo(() => (passeioId ? passeioService.buscar(passeioId) : null), [passeioId]);
   const sugestao = useMemo(() => ({ data, hora, observacao }), [data, hora, observacao]);
@@ -30,7 +36,7 @@ export default function RegistroDePasseio() {
           pet={pet}
           passeio={passeio}
           sugestao={sugestao}
-          aoSalvar={() => router.back()}
+          aoSalvar={aoSalvar}
           aoExcluir={() => router.back()}
         />
       ) : carregando ? null : (

@@ -7,11 +7,17 @@ import { Screen } from '../../../components/ui/Screen';
 import { FormRegistroCuidado } from '../../../components/rotina/FormRegistroCuidado';
 import { usePet } from '../../../hooks/usePet';
 import { cuidadoService } from '../../../services/CuidadoService';
+import { lembreteAvulsoService } from '../../../services/LembreteAvulsoService';
 
 /** Registra ou agenda um cuidado, ou edita um registro (quando vem registroId). */
 export default function RegistroDeCuidado() {
   const router = useRouter();
-  const { id, tipoId, registroId } = useLocalSearchParams();
+  const { id, tipoId, registroId, lembreteId } = useLocalSearchParams();
+  // Veio de um lembrete marcado como feito: ele só é concluído quando o registro é salvo.
+  const aoSalvar = () => {
+    if (lembreteId) lembreteAvulsoService.concluir(lembreteId);
+    router.back();
+  };
   const { pet, carregando } = usePet(id);
   const detalhe = useMemo(
     () => (registroId ? cuidadoService.detalheRegistro(registroId) : null),
@@ -53,7 +59,7 @@ export default function RegistroDeCuidado() {
           tipos={tipos}
           tipoIdInicial={tipoId}
           detalhe={detalhe}
-          aoSalvar={() => router.back()}
+          aoSalvar={aoSalvar}
           aoExcluir={() => router.back()}
           aoAdicionarTipo={() =>
             router.replace({ pathname: '/pet/[id]/cuidado-novo', params: { id: pet.id } })

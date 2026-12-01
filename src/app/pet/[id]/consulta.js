@@ -6,11 +6,17 @@ import { Screen } from '../../../components/ui/Screen';
 import { FormConsulta } from '../../../components/saude/FormConsulta';
 import { usePet } from '../../../hooks/usePet';
 import { consultaService } from '../../../services/ConsultaService';
+import { lembreteAvulsoService } from '../../../services/LembreteAvulsoService';
 
 /** Registra, agenda ou edita uma consulta (quando vem consultaId). */
 export default function ConsultaDoPet() {
   const router = useRouter();
-  const { id, consultaId } = useLocalSearchParams();
+  const { id, consultaId, lembreteId } = useLocalSearchParams();
+  // Veio de um lembrete marcado como feito: ele só é concluído quando o registro é salvo.
+  const aoSalvar = () => {
+    if (lembreteId) lembreteAvulsoService.concluir(lembreteId);
+    router.back();
+  };
   const { pet, carregando } = usePet(id);
   const detalhe = useMemo(() => (consultaId ? consultaService.detalhe(consultaId) : null), [consultaId]);
 
@@ -25,7 +31,7 @@ export default function ConsultaDoPet() {
         <FormConsulta
           pet={pet}
           detalhe={detalhe}
-          aoSalvar={() => router.back()}
+          aoSalvar={aoSalvar}
           aoExcluir={() => router.back()}
         />
       ) : carregando ? null : (

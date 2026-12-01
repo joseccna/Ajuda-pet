@@ -119,8 +119,12 @@ export function FormLembrete({ pets, lembrete, petIdInicial, dataInicial, aoSalv
         {
           text: destino.rotulo,
           onPress: () => {
-            concluir();
-            router.replace({ pathname: destino.pathname, params: destino.params });
+            // O lembrete só é concluído quando o registro for salvo: fechar no X o deixa pendente.
+            liberarSaida();
+            router.replace({
+              pathname: destino.pathname,
+              params: { ...destino.params, lembreteId: lembrete.id },
+            });
           },
         },
       ],

@@ -7,11 +7,17 @@ import { Screen } from '../../../components/ui/Screen';
 import { FormDose } from '../../../components/saude/FormDose';
 import { usePet } from '../../../hooks/usePet';
 import { vacinaService } from '../../../services/VacinaService';
+import { lembreteAvulsoService } from '../../../services/LembreteAvulsoService';
 
 /** Registra uma nova dose ou edita uma existente (quando vem doseId). */
 export default function DoseDeVacina() {
   const router = useRouter();
-  const { id, tipoId, doseId } = useLocalSearchParams();
+  const { id, tipoId, doseId, lembreteId } = useLocalSearchParams();
+  // Veio de um lembrete marcado como feito: ele só é concluído quando o registro é salvo.
+  const aoSalvar = () => {
+    if (lembreteId) lembreteAvulsoService.concluir(lembreteId);
+    router.back();
+  };
   const { pet, carregando } = usePet(id);
 
   const dose = useMemo(() => (doseId ? vacinaService.buscarDose(doseId) : null), [doseId]);
@@ -49,7 +55,7 @@ export default function DoseDeVacina() {
           tipos={tipos}
           tipoIdInicial={tipoId}
           dose={dose}
-          aoSalvar={() => router.back()}
+          aoSalvar={aoSalvar}
           aoExcluir={() => router.back()}
           aoAdicionarTipo={() =>
             router.replace({ pathname: '/pet/[id]/vacina-nova', params: { id: pet.id } })

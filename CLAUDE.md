@@ -73,7 +73,12 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   "Registrar cuidado" e "Registrar dose" (atalhos da tela Pets) travavam no único cuidado ou
   vacina cadastrado: agora mostram a lista para escolher e o botão "Adicionar outro cuidado" /
   "Adicionar outra vacina" (e91d3a5, 17c21e8). Tudo testado pelo usuário no emulador.
-  **Ainda sem subir a versão** (a próxima é 1.1.3); a cota do EAS volta em 2026-12-01.
+  Versão 1.1.3 (6b7abbc).
+- 2026-11-30: ao marcar um lembrete como feito e escolher "Registrar…", o lembrete só é concluído
+  quando o registro é salvo (o parâmetro `lembreteId` vai para dose, cuidado-registro, consulta e
+  passeio-registro); fechar no X o deixa pendente. Testado no emulador (passeio). APK local da
+  1.1.3 com isso em `Downloads\AjudaPet-1.1.3.apk`. **Aguardando o teste do usuário no celular.**
+  A cota do EAS volta em 2026-12-01.
 
 ## Teste no emulador (Android Studio)
 
