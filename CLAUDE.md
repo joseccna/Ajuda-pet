@@ -77,7 +77,8 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 - 2026-11-30: ao marcar um lembrete como feito e escolher "Registrar…", o lembrete só é concluído
   quando o registro é salvo (o parâmetro `lembreteId` vai para dose, cuidado-registro, consulta e
   passeio-registro); fechar no X o deixa pendente. Testado no emulador (passeio). APK local da
-  1.1.3 com isso em `Downloads\AjudaPet-1.1.3.apk`. **Aguardando o teste do usuário no celular.**
+  1.1.3 com isso em `Downloads\AjudaPet-1.1.3.apk`. **1.1.3 aprovada no celular**; `main` igual
+  ao `desenvolvimento` com a etiqueta `v1.1.3` (de32bf5). A próxima entrega é 1.1.4.
   A cota do EAS volta em 2026-12-01.
 
 ## Teste no emulador (Android Studio)
