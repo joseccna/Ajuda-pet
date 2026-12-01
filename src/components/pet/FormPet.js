@@ -2,6 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useNavigation } from 'expo-router';
 import { Pet } from '../../models/Pet';
+import {
+  DICA_MICROCHIP,
+  avisoMicrochip,
+  confirmacaoTrocaMicrochip,
+  formatarMicrochip,
+  mascararMicrochip,
+} from '../../models/regrasMicrochip';
 import { ErroValidacao, petService } from '../../services/PetService';
 import { espaco } from '../../theme';
 import { nascimentoDoPet, nascimentoVazio, resolverNascimento } from '../../utils/nascimento';
@@ -36,7 +43,7 @@ function estadoDe(pet) {
     sexo: pet.sexo,
     nascimento: nascimentoDoPet(pet.nascimento, pet.nascimentoAproximado),
     cor: pet.cor,
-    microchip: pet.microchip,
+    microchip: formatarMicrochip(pet.microchip),
     castrado: pet.castrado,
     observacoes: pet.observacoes,
   };
@@ -124,12 +131,24 @@ export function FormPet({ petInicial, aoSalvar }) {
         `Você já cadastrou ${pet.nome.trim()}. Deseja salvar mesmo assim?`,
         [
           { text: 'Voltar', style: 'cancel' },
-          { text: 'Salvar mesmo assim', onPress: () => gravar(pet) },
+          { text: 'Salvar mesmo assim', onPress: () => conferirMicrochip(pet) },
         ],
       );
       return;
     }
-    gravar(pet);
+    conferirMicrochip(pet);
+  }
+  /** Trocar ou apagar um microchip já salvo pede confirmação: um erro de digitação faz perder o pet. */
+  function conferirMicrochip(pet) {
+    const troca = confirmacaoTrocaMicrochip(petInicial?.microchip, pet.microchip);
+    if (!troca) {
+      gravar(pet);
+      return;
+    }
+    Alert.alert(troca.titulo, troca.mensagem, [
+      { text: 'Voltar', style: 'cancel' },
+      { text: 'Alterar', onPress: () => gravar(pet) },
+    ]);
   }
   return (
     <View>
@@ -208,7 +227,9 @@ export function FormPet({ petInicial, aoSalvar }) {
           placeholder="985 112 004 567 890"
           keyboardType="number-pad"
           value={e.microchip}
-          onChangeText={(t) => mudar('microchip', t)}
+          // Só números, em grupos de 3. Um número antigo com letras não é mexido.
+          onChangeText={(t) => mudar('microchip', /[^\d\s]/.test(t) ? t : mascararMicrochip(t))}
+          dica={avisoMicrochip(e.microchip) ?? DICA_MICROCHIP}
         />
         <ChipSelector
           rotulo="Castrado"

@@ -1,4 +1,5 @@
 import { formatarDataBR } from '../utils/datas';
+import { formatarMicrochip } from './regrasMicrochip';
 import { formatarPeso } from './regrasPeso';
 import { proximaDose } from './regrasVacina';
 
@@ -158,7 +159,7 @@ export function montarFichaHtml(tabelas, { geradoEm = new Date(), fotos = new Ma
     ${linhaDado('Nascimento', p.nascimento ? `${formatarDataBR(p.nascimento)}${p.nascimento_aproximado ? ' (aproximado)' : ''}` : '')}
     ${linhaDado('Cor', p.cor)}
     ${linhaDado('Castrado', CASTRADO[p.castrado])}
-    ${linhaDado('Microchip', p.microchip)}
+    ${linhaDado('Microchip', formatarMicrochip(p.microchip))}
     ${linhaDado('Observações', p.observacoes)}
   </tbody></table></section>
   ${secaoVacinas(tabelas, p.id)}${secaoPeso(tabelas, p.id)}${secaoAlimentacao(tabelas, p.id)}${secaoCuidados(tabelas, p.id)}${secaoConsultas(tabelas, p.id)}

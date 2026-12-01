@@ -25,6 +25,7 @@ import { usePet } from '../../../hooks/usePet';
 import { usePeso } from '../../../hooks/usePeso';
 import { usePreferencias } from '../../../hooks/usePreferencias';
 import { textoQuando } from '../../../models/regrasConsulta';
+import { formatarMicrochip } from '../../../models/regrasMicrochip';
 import { formatarDiferenca, formatarPeso } from '../../../models/regrasPeso';
 import { espaco, fontes, useTheme } from '../../../theme';
 import { paraISO } from '../../../utils/datas';
@@ -210,7 +211,7 @@ export default function PerfilPet() {
             <Linha rotulo="Raça" valor={pet.raca} />
             <Linha rotulo="Cor ou pelagem" valor={pet.cor} />
             <Linha rotulo="Castrado" valor={pet.castrado === 'desconhecido' ? '' : CASTRADO[pet.castrado]} />
-            <Linha rotulo="Microchip" valor={pet.microchip} />
+            <Linha rotulo="Microchip" valor={formatarMicrochip(pet.microchip)} />
             <Linha rotulo="Observações" valor={pet.observacoes} />
             {!pet.raca &&
             !pet.cor &&

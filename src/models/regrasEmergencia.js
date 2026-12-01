@@ -1,4 +1,5 @@
 import { formatarPeso } from './regrasPeso';
+import { formatarMicrochip } from './regrasMicrochip';
 
 /**
  * Cartão de emergência: junta o que importa em uma situação de pressa. Funções puras.
@@ -75,7 +76,7 @@ export function montarCartao({ pet, pesoG, cartoesVacina, tutor, unidadePeso = '
     },
     { chave: 'observacoes', rotulo: 'Alergias e observações', valor: pet.observacoes || 'Nenhuma informada' },
   ];
-  if (pet.microchip) linhas.push({ chave: 'microchip', rotulo: 'Microchip', valor: pet.microchip });
+  if (pet.microchip) linhas.push({ chave: 'microchip', rotulo: 'Microchip', valor: formatarMicrochip(pet.microchip) });
   if (CASTRADO[pet.castrado])
     linhas.push({ chave: 'castrado', rotulo: 'Castrado', valor: CASTRADO[pet.castrado] });
 
@@ -93,7 +94,7 @@ export function montarCartao({ pet, pesoG, cartoesVacina, tutor, unidadePeso = '
     cabecalho,
     `Vacinas: ${vacinas.texto}${vacinas.detalhe ? ` (${vacinas.detalhe})` : ''}`,
     `Alergias e observações: ${pet.observacoes || 'nenhuma informada'}`,
-    pet.microchip ? `Microchip: ${pet.microchip}` : '',
+    pet.microchip ? `Microchip: ${formatarMicrochip(pet.microchip)}` : '',
     ...contatos.map((c) => `${c.rotulo}: ${c.nome}, ${c.telefone}`),
   ]
     .filter(Boolean)

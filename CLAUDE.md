@@ -22,7 +22,7 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 
 - Trabalho no branch `desenvolvimento`. Levar ao `main` (e criar etiquetas de versão) **só com OK
   do usuário**.
-- Antes de dar uma tarefa por pronta: `npx expo lint` e `npx jest` (403 testes em 2026-11-27).
+- Antes de dar uma tarefa por pronta: `npx expo lint` e `npx jest` (411 testes em 2026-12-01).
 - Migrações do banco (`src/database/migracoes.js`): só acrescentar no fim. A última é a 13.
 - Versão: `version` do `app.json` em MAIOR.MENOR.CORREÇÃO, subir a cada entrega. O número da
   compilação (versionCode) fica na nuvem do EAS (`appVersionSource: remote`, `autoIncrement` no
@@ -80,6 +80,10 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   1.1.3 com isso em `Downloads\AjudaPet-1.1.3.apk`. **1.1.3 aprovada no celular**; `main` igual
   ao `desenvolvimento` com a etiqueta `v1.1.3` (de32bf5). A próxima entrega é 1.1.4.
   A cota do EAS volta em 2026-12-01.
+- 2026-12-01: microchip (`src/models/regrasMicrochip.js`): máscara em grupos de 3 até 15 dígitos,
+  aviso (sem bloquear) quando não tem 15, citando chips antigos de 9 ou 10; perfil, cartão de
+  emergência e ficha mostram em grupos; trocar ou apagar um número já salvo pede confirmação
+  com o antes e o agora. Testado no emulador. Ainda sem subir a versão (a próxima é 1.1.4).
 
 ## Teste no emulador (Android Studio)
 
