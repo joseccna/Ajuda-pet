@@ -83,7 +83,8 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 - 2026-12-01: microchip (`src/models/regrasMicrochip.js`): máscara em grupos de 3 até 15 dígitos,
   aviso (sem bloquear) quando não tem 15, citando chips antigos de 9 ou 10; perfil, cartão de
   emergência e ficha mostram em grupos; trocar ou apagar um número já salvo pede confirmação
-  com o antes e o agora. Testado no emulador. Ainda sem subir a versão (a próxima é 1.1.4).
+  com o antes e o agora. Testado no emulador. `main` igual ao `desenvolvimento` (9b0b450), sem
+  etiqueta: a versão ainda é 1.1.3. Próximo passo: subir para 1.1.4 e gerar o APK no EAS.
 
 ## Teste no emulador (Android Studio)
 
