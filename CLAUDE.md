@@ -88,7 +88,8 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 - 2026-12-02: o Resumo do pet se atualiza ao marcar algo em outra aba (`src/hooks/usePainel.js`,
   2f00532). Versão 1.1.4 no `app.json` (a1d196b). Lint e 411 testes ok em 2026-12-07.
   APK no EAS: build 1.1.4 (compilação 8) do commit a1d196b, em 2026-12-02. **1.1.4 aprovada no
-  celular** em 2026-12-07; `main` igual ao `desenvolvimento` com a etiqueta `v1.1.4`. Etiqueta `v1.1.2` criada no bf956f1 em 2026-12-07. Esta máquina não está logada no Expo
+  celular** em 2026-12-07; `main` igual ao `desenvolvimento` com a etiqueta `v1.1.4`. Etiquetas `v1.1.2` (bf956f1) e `v1.0.0` (343563d, última build 1.0.0) criadas em
+  2026-12-07: toda versão tem etiqueta. Até 17/11 as builds do EAS saíam todas "1.0.0 (1)". Esta máquina não está logada no Expo
   (`eas login` ou `EXPO_TOKEN` antes de usar o EAS). A próxima entrega é 1.1.5.
 
 ## Teste no emulador (Android Studio)
