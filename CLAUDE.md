@@ -22,7 +22,7 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 
 - Trabalho no branch `desenvolvimento`. Levar ao `main` (e criar etiquetas de versão) **só com OK
   do usuário**.
-- Antes de dar uma tarefa por pronta: `npx expo lint` e `npx jest` (411 testes em 2026-12-01).
+- Antes de dar uma tarefa por pronta: `npx expo lint` e `npx jest` (411 testes em 2026-12-07).
 - Migrações do banco (`src/database/migracoes.js`): só acrescentar no fim. A última é a 13.
 - Versão: `version` do `app.json` em MAIOR.MENOR.CORREÇÃO, subir a cada entrega. O número da
   compilação (versionCode) fica na nuvem do EAS (`appVersionSource: remote`, `autoIncrement` no
@@ -43,7 +43,7 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   bateria. Na 1.1.1 o app pede para sair da economia (expo-battery + expo-intent-launcher) e
   as Preferências mostram o estado.
 
-## Onde paramos (2026-11-19)
+## Onde paramos (2026-12-07)
 
 - Versão 1.1.0 aprovada no celular (versão no app, sem microfone, botão "Novo plano", avisos
   por cima de outros apps, aviso de 1 h depois).
@@ -63,7 +63,7 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   são reagendadas (antes, salvar um lembrete e sair direto deixava o aviso sem agendar), commit
   41a1da4. A cota gratuita do EAS acabou até 2026-12-01: APK gerado no computador (clone em
   pasta curta, `gradlew app:assembleRelease`), assinado com a chave de debug, então no celular
-  precisa backup, desinstalar e instalar. **Aguardando o teste do usuário.**
+  precisa backup, desinstalar e instalar. Testado depois, junto com a 1.1.3.
 - 69d3ec3: lembrete de Vacina/Banho e tosa/Outro cuidado/Consulta, ao ser marcado como feito,
   pergunta se quer registrar no pet e abre a dose, o registro do cuidado ou a consulta
   (`src/models/regrasLembrete.js`); ao criar um desses, uma dica leva à carteirinha, aos
@@ -84,7 +84,12 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   aviso (sem bloquear) quando não tem 15, citando chips antigos de 9 ou 10; perfil, cartão de
   emergência e ficha mostram em grupos; trocar ou apagar um número já salvo pede confirmação
   com o antes e o agora. Testado no emulador. `main` igual ao `desenvolvimento` (9b0b450), sem
-  etiqueta: a versão ainda é 1.1.3. Próximo passo: subir para 1.1.4 e gerar o APK no EAS.
+  etiqueta: a versão ainda é 1.1.3.
+- 2026-12-02: o Resumo do pet se atualiza ao marcar algo em outra aba (`src/hooks/usePainel.js`,
+  2f00532). Versão 1.1.4 no `app.json` (a1d196b). Lint e 411 testes ok em 2026-12-07.
+  **1.1.4 aprovada no celular** em 2026-12-07; `main` igual ao `desenvolvimento` com a etiqueta
+  `v1.1.4`. Não existe etiqueta `v1.1.2` (bf956f1). Esta máquina não está logada no Expo
+  (`eas login` ou `EXPO_TOKEN` antes de usar o EAS). A próxima entrega é 1.1.5.
 
 ## Teste no emulador (Android Studio)
 
