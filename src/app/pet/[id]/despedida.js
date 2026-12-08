@@ -20,7 +20,7 @@ function Conteudo() {
   return (
     <Screen>
       <Cabecalho
-        titulo={pet?.falecido ? 'Editar despedida' : 'Registrar despedida'}
+        titulo={pet?.falecido ? 'Editar despedida' : 'Despedida'}
         icone="fechar"
         aoVoltar={desistir}
       />

@@ -91,6 +91,11 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   celular** em 2026-12-07; `main` igual ao `desenvolvimento` com a etiqueta `v1.1.4`. Etiquetas `v1.1.2` (bf956f1) e `v1.0.0` (343563d, última build 1.0.0) criadas em
   2026-12-07: toda versão tem etiqueta. Até 17/11 as builds do EAS saíam todas "1.0.0 (1)". Esta máquina não está logada no Expo
   (`eas login` ou `EXPO_TOKEN` antes de usar o EAS). A próxima entrega é 1.1.5.
+- 2026-12-07 (para a 1.1.5, só no `desenvolvimento`): backup não conta foto excluída como "não
+  encontrada"; peso em palavras ("Ganhou 700 g nos últimos 6 meses"); ficha separa o plano de
+  alimentação atual dos anteriores; M01 resolvida: "Despedida e memorial" (link discreto no fim
+  do Resumo, botão em Editar pet e opção "Ir para despedida" na confirmação de excluir, em cima
+  do Excluir). No Expo Go a ficha em PDF falha (limitação dele); no APK funciona.
 
 ## Teste no emulador (Android Studio)
 
@@ -106,7 +111,6 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 
 ## Pendências
 
-- M01: a ação de despedida do pet é difícil de achar.
 - Documentação do projeto e manual de uso do app; atualizar os documentos de arquitetura,
   telas e relatório de testes (migrações até a 13, passeio em segundos, refeições,
   notificações, versionamento). Esses documentos estão fora do repositório.

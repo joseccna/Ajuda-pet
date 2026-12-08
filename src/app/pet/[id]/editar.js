@@ -17,23 +17,27 @@ export default function EditarPet() {
   const { id } = useLocalSearchParams();
   const { pet, carregando } = usePet(id);
 
+  const irParaDespedida = () => router.replace({ pathname: '/pet/[id]/despedida', params: { id: pet.id } });
+
   function confirmarExclusao() {
-    Alert.alert(
-      `Excluir ${pet.nome}?`,
-      'O cadastro some da lista. Esta ação não pode ser desfeita pelo app.',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Excluir',
-          style: 'destructive',
-          onPress: () => {
-            petService.excluir(pet.id);
-            // Fecha esta tela e o perfil do pet, que não existe mais.
-            router.dismiss(2);
-          },
-        },
-      ],
-    );
+    // Quem exclui um pet que partiu perde fotos e histórico: oferece o memorial antes.
+    const mensagem = pet.falecido
+      ? 'O cadastro some da lista. Esta ação não pode ser desfeita pelo app.'
+      : `O cadastro e tudo ${pet.deNome} somem do app: fotos, vacinas e histórico. Esta ação não pode ser desfeita pelo app.\n\nSe ${pet.nome} partiu, você pode guardar as lembranças no memorial. Lá nada se perde.`;
+    const excluir = {
+      text: 'Excluir',
+      style: 'destructive',
+      onPress: () => {
+        petService.excluir(pet.id);
+        // Fecha esta tela e o perfil do pet, que não existe mais.
+        router.dismiss(2);
+      },
+    };
+    // No Android, com três botões, o último aparece em cima: a despedida fica em destaque, não o Excluir.
+    const botoes = pet.falecido
+      ? [{ text: 'Cancelar', style: 'cancel' }, excluir]
+      : [{ text: 'Cancelar', style: 'cancel' }, excluir, { text: 'Ir para despedida', onPress: irParaDespedida }];
+    Alert.alert(`Excluir ${pet.nome}?`, mensagem, botoes);
   }
 
   return (
@@ -46,10 +50,10 @@ export default function EditarPet() {
             <Texto variante="rotulo">Outras ações</Texto>
             {!pet.falecido ? (
               <Button
-                titulo="Registrar despedida"
+                titulo="Despedida e memorial"
                 icone="heart-outline"
                 variante="secundario"
-                aoPressionar={() => router.replace({ pathname: '/pet/[id]/despedida', params: { id: pet.id } })}
+                aoPressionar={irParaDespedida}
                 dicaAcessibilidade="Move o pet para o memorial, com calma. Dá para desfazer"
               />
             ) : null}

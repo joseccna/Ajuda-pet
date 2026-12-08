@@ -223,6 +223,22 @@ export default function PerfilPet() {
               <Texto variante="legenda">Toque em editar para completar os dados {pet.deNome}.</Texto>
             ) : null}
           </Card>
+
+          {/* Discreto de propósito: no fim do Resumo, como link, sem chamar atenção no dia a dia. */}
+          {!pet.falecido ? (
+            <View style={styles.despedida}>
+              <Button
+                titulo="Despedida e memorial"
+                variante="texto"
+                larguraTotal={false}
+                aoPressionar={() => irPara('/pet/[id]/despedida')}
+                dicaAcessibilidade="Move o pet para o memorial, com calma. Dá para desfazer"
+              />
+              <Texto variante="legenda" style={{ textAlign: 'center' }}>
+                Para quando chegar a hora. Nada é apagado.
+              </Texto>
+            </View>
+          ) : null}
         </View>
       ) : aba === 'saude' ? (
         <View>
@@ -249,4 +265,5 @@ const styles = StyleSheet.create({
   titulo: { marginTop: espaco.md, marginBottom: espaco.sm },
   linha: { paddingVertical: espaco.sm },
   memoria: { padding: espaco.lg, borderRadius: 14, marginBottom: espaco.lg },
+  despedida: { alignItems: 'center', marginTop: espaco.xl, marginBottom: espaco.md },
 });
