@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { PERIODOS, formatarDiferenca, formatarPeso } from '../../models/regrasPeso';
+import { PERIODOS, descreverDiferenca, descreverPeriodo, formatarPeso } from '../../models/regrasPeso';
 import { usePeso } from '../../hooks/usePeso';
 import { usePreferencias } from '../../hooks/usePreferencias';
 import { espaco, fontes, raio, useTheme } from '../../theme';
@@ -34,7 +34,6 @@ export function SecaoPeso({ pet, irPara }) {
     );
   }
 
-  const periodoRotulo = PERIODOS.find((p) => p.valor === periodo)?.rotulo.toLowerCase();
   const lista = todas ? registros : registros.slice(0, VISIVEIS);
 
   return (
@@ -49,9 +48,9 @@ export function SecaoPeso({ pet, irPara }) {
           </View>
           {variacao !== null ? (
             <View style={{ alignItems: 'flex-end' }}>
-              <Texto variante="legenda">Em {periodoRotulo}</Texto>
+              <Texto variante="legenda">{descreverPeriodo(periodo)}</Texto>
               <Texto variante="subtitulo" cor="destaque">
-                {formatarDiferenca(variacao, unidadePeso)}
+                {descreverDiferenca(variacao, unidadePeso)}
               </Texto>
             </View>
           ) : null}
@@ -110,7 +109,7 @@ export function SecaoPeso({ pet, irPara }) {
                 </Texto>
               </View>
               {diferenca !== null ? (
-                <Texto variante="legenda">{formatarDiferenca(diferenca, unidadePeso)}</Texto>
+                <Texto variante="legenda">{descreverDiferenca(diferenca, unidadePeso)}</Texto>
               ) : null}
             </Pressable>
           );

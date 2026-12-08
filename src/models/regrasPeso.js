@@ -48,11 +48,19 @@ export function formatarPeso(gramas, unidade = 'automatica') {
   return `${numeroBR(gramas / 1000, 2)} kg`;
 }
 
-/** Diferença com sinal: "+0,3 kg", "-200 g" ou "Sem mudança". */
-export function formatarDiferenca(gramas, unidade = 'automatica') {
-  if (gramas === 0) return 'Sem mudança';
-  const sinal = gramas > 0 ? '+' : '-';
-  return `${sinal}${formatarPeso(Math.abs(gramas), unidade)}`;
+/** Diferença em palavras: "Ganhou 700 g", "Perdeu 1,2 kg" ou "Manteve o peso". */
+export function descreverDiferenca(gramas, unidade = 'automatica') {
+  if (gramas === 0) return 'Manteve o peso';
+  const verbo = gramas > 0 ? 'Ganhou' : 'Perdeu';
+  return `${verbo} ${formatarPeso(Math.abs(gramas), unidade)}`;
+}
+
+/** Período do gráfico em frase: "Nos últimos 6 meses", "No último ano", "Desde a primeira pesagem". */
+export function descreverPeriodo(periodo) {
+  if (periodo === 'tudo') return 'Desde a primeira pesagem';
+  if (periodo === '1a') return 'No último ano';
+  const cfg = PERIODOS.find((p) => p.valor === periodo) ?? PERIODOS[1];
+  return `Nos últimos ${cfg.rotulo}`;
 }
 
 /** Registros do período, do mais antigo para o mais recente (a ordem do gráfico). */

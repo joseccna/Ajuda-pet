@@ -11,7 +11,7 @@ import {
   normalizar,
   normalizarAtalhos,
 } from './regrasPreferencias';
-import { formatarDiferenca, formatarPeso } from './regrasPeso';
+import { descreverDiferenca, formatarPeso } from './regrasPeso';
 import { semanaAtual, percentualMeta } from './regrasPasseio';
 
 describe('normalizar', () => {
@@ -133,10 +133,10 @@ describe('unidade do peso', () => {
     expect(formatarPeso(350, 'g')).toBe('350 g');
   });
   it('a diferença segue a mesma unidade', () => {
-    expect(formatarDiferenca(300, 'kg')).toBe('+0,3 kg');
-    expect(formatarDiferenca(300, 'g')).toBe('+300 g');
-    expect(formatarDiferenca(-1300)).toBe('-1,3 kg');
-    expect(formatarDiferenca(0, 'g')).toBe('Sem mudança');
+    expect(descreverDiferenca(300, 'kg')).toBe('Ganhou 0,3 kg');
+    expect(descreverDiferenca(300, 'g')).toBe('Ganhou 300 g');
+    expect(descreverDiferenca(-1300)).toBe('Perdeu 1,3 kg');
+    expect(descreverDiferenca(0, 'g')).toBe('Manteve o peso');
   });
 });
 

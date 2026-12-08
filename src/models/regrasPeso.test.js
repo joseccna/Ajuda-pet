@@ -3,7 +3,8 @@ import {
   diasDesdeUltima,
   escolherRotulos,
   filtrarPeriodo,
-  formatarDiferenca,
+  descreverDiferenca,
+  descreverPeriodo,
   formatarPeso,
   lerPeso,
   saltoSuspeito,
@@ -40,11 +41,18 @@ describe('formatação', () => {
     expect(formatarPeso(1000)).toBe('1 kg');
     expect(formatarPeso(350)).toBe('350 g');
   });
-  it('mostra a diferença com sinal', () => {
-    expect(formatarDiferenca(300)).toBe('+300 g');
-    expect(formatarDiferenca(1300)).toBe('+1,3 kg');
-    expect(formatarDiferenca(-200)).toBe('-200 g');
-    expect(formatarDiferenca(0)).toBe('Sem mudança');
+  it('descreve a diferença em palavras, sem sinal', () => {
+    expect(descreverDiferenca(700)).toBe('Ganhou 700 g');
+    expect(descreverDiferenca(1300)).toBe('Ganhou 1,3 kg');
+    expect(descreverDiferenca(-1200)).toBe('Perdeu 1,2 kg');
+    expect(descreverDiferenca(-200)).toBe('Perdeu 200 g');
+    expect(descreverDiferenca(0)).toBe('Manteve o peso');
+  });
+  it('descreve o período do gráfico em frase', () => {
+    expect(descreverPeriodo('3m')).toBe('Nos últimos 3 meses');
+    expect(descreverPeriodo('6m')).toBe('Nos últimos 6 meses');
+    expect(descreverPeriodo('1a')).toBe('No último ano');
+    expect(descreverPeriodo('tudo')).toBe('Desde a primeira pesagem');
   });
 });
 

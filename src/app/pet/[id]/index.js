@@ -26,7 +26,7 @@ import { usePeso } from '../../../hooks/usePeso';
 import { usePreferencias } from '../../../hooks/usePreferencias';
 import { textoQuando } from '../../../models/regrasConsulta';
 import { formatarMicrochip } from '../../../models/regrasMicrochip';
-import { formatarDiferenca, formatarPeso } from '../../../models/regrasPeso';
+import { descreverDiferenca, formatarPeso } from '../../../models/regrasPeso';
 import { espaco, fontes, useTheme } from '../../../theme';
 import { paraISO } from '../../../utils/datas';
 
@@ -178,7 +178,7 @@ export default function PerfilPet() {
             detalhe={
               peso.variacao !== null ? (
                 <Texto variante="legenda">
-                  {formatarDiferenca(peso.variacao, unidadePeso)} nos últimos 6 meses
+                  {descreverDiferenca(peso.variacao, unidadePeso)} nos últimos 6 meses
                 </Texto>
               ) : null
             }
