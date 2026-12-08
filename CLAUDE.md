@@ -22,7 +22,9 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 
 - Trabalho no branch `desenvolvimento`. Levar ao `main` (e criar etiquetas de versão) **só com OK
   do usuário**.
-- Antes de dar uma tarefa por pronta: `npx expo lint` e `npx jest` (411 testes em 2026-12-07).
+- Antes de dar uma tarefa por pronta: `npx expo lint` e `npx jest` (417 testes em 2026-12-07).
+- Não rodar `npx prettier --write` nos arquivos inteiros: os arquivos não estão 100% formatados
+  e ele reformata trechos que não têm a ver com a mudança. Editar só o necessário.
 - Migrações do banco (`src/database/migracoes.js`): só acrescentar no fim. A última é a 13.
 - Versão: `version` do `app.json` em MAIOR.MENOR.CORREÇÃO, subir a cada entrega. O número da
   compilação (versionCode) fica na nuvem do EAS (`appVersionSource: remote`, `autoIncrement` no
@@ -86,16 +88,53 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   com o antes e o agora. Testado no emulador. `main` igual ao `desenvolvimento` (9b0b450), sem
   etiqueta: a versão ainda é 1.1.3.
 - 2026-12-02: o Resumo do pet se atualiza ao marcar algo em outra aba (`src/hooks/usePainel.js`,
-  2f00532). Versão 1.1.4 no `app.json` (a1d196b). Lint e 411 testes ok em 2026-12-07.
-  APK no EAS: build 1.1.4 (compilação 8) do commit a1d196b, em 2026-12-02. **1.1.4 aprovada no
-  celular** em 2026-12-07; `main` igual ao `desenvolvimento` com a etiqueta `v1.1.4`. Etiquetas `v1.1.2` (bf956f1) e `v1.0.0` (343563d, última build 1.0.0) criadas em
-  2026-12-07: toda versão tem etiqueta. Até 17/11 as builds do EAS saíam todas "1.0.0 (1)". Esta máquina não está logada no Expo
-  (`eas login` ou `EXPO_TOKEN` antes de usar o EAS). A próxima entrega é 1.1.5.
-- 2026-12-07 (para a 1.1.5, só no `desenvolvimento`): backup não conta foto excluída como "não
-  encontrada"; peso em palavras ("Ganhou 700 g nos últimos 6 meses"); ficha separa o plano de
-  alimentação atual dos anteriores; M01 resolvida: "Despedida e memorial" (link discreto no fim
-  do Resumo, botão em Editar pet e opção "Ir para despedida" na confirmação de excluir, em cima
-  do Excluir). No Expo Go a ficha em PDF falha (limitação dele); no APK funciona.
+  2f00532). Versão 1.1.4 no `app.json` (a1d196b). APK no EAS: build 1.1.4 (compilação 8).
+- 2026-12-07: **1.1.4 aprovada no celular** ("versão 1.1.4 (compilação 8)" na aba Tutor); `main`
+  levado ao `desenvolvimento` com a etiqueta `v1.1.4` (a1d196b). Criadas também as etiquetas
+  `v1.1.2` (bf956f1) e `v1.0.0` (343563d): toda versão tem etiqueta. Até 17/11 as builds do EAS
+  saíam todas "1.0.0 (1)"; as compilações 6 e 7 não aparecem no EAS (canceladas/falharam). A 1.1.3
+  foi APK local. O usuário testou no celular a ficha em PDF e o backup (217 KB): funcionam.
+
+## Pronto para a 1.1.5 (no `desenvolvimento`, ainda não no `main`, versão ainda 1.1.4)
+
+Achados ao percorrer todas as telas no emulador em 2026-12-07, já corrigidos e testados:
+- 996c7d7: o backup dizia "2 fotos não foram encontradas" depois de excluir uma foto (contava a
+  foto excluída, e foto + miniatura como duas). Agora conta só registros ativos, um por registro
+  (`referenciarArquivos` em `src/models/regrasBackup.js`). Frase corrigida: "ficaram de fora".
+- 8dbac91: variação de peso em palavras: "Ganhou 700 g nos últimos 6 meses", "Perdeu 1,2 kg",
+  "Manteve o peso" (`descreverDiferenca`, `descreverPeriodo` em `src/models/regrasPeso.js`), no
+  Resumo, no destaque da aba Peso e em cada pesagem. Mantém "g"/"kg" (decisão do usuário).
+- 3740995: a ficha do pet (PDF) separa "Plano atual" (Em vigor desde) de "Planos anteriores"
+  (Período "16/11/2026 a 17/11/2026"), em `src/models/fichaHtml.js`. Antes listava todos os
+  planos juntos. O usuário pediu atual + histórico.
+- 0562a7f: **M01 resolvida.** Nome escolhido: "Despedida e memorial" (despedida = a ação,
+  memorial = o lugar). Link discreto no fim do Resumo do pet ("Para quando chegar a hora. Nada é
+  apagado."); botão em Editar pet renomeado; a confirmação de "Excluir pet" explica que tudo
+  some do app e oferece "Ir para despedida" (no Android, com 3 botões, o último fica em cima:
+  despedida em cima, Excluir no meio). Tela de despedida com título "Despedida". De propósito
+  fora do painel, dos atalhos e do topo do perfil (não pode ficar fácil demais).
+- 8aacc62: artigos pelo sexo do pet: `pet.oNome` ("a Luna", "o Mingau", só "Pipoca" sem sexo) e
+  `pet.porNome` ("pela Luna", "pelo Mingau", "por Pipoca") em `src/models/Pet.js`, além do
+  `deNome` que já existia. Usados na despedida, memorial, excluir, passeio e fotos.
+
+**Próximo passo:** subir `version` do `app.json` para 1.1.5, commitar, gerar o APK no EAS
+(precisa `npx eas-cli@latest login` ou `EXPO_TOKEN`; na máquina de 2026-12-07 não estava logado)
+e o usuário testar no celular. Com o OK: `main` = `desenvolvimento` e etiqueta `v1.1.5`.
+Depois: gravar o vídeo das funcionalidades (ver "Vídeo" abaixo).
+
+## Vídeo das funcionalidades (pedido em 2026-12-07)
+
+- Gravar com o **APK** (1.1.5), não com o Expo Go: no Expo Go a ficha em PDF falha ("Not
+  allowed to read file under given URL"), a aba Tutor mostra a versão do Expo Go (57.0.9) e a
+  engrenagem flutuante dele cobre botões. Usar dados fictícios limpos (os do celular do usuário
+  têm dados de teste: "Teste Câmera", 4 antipulgas no mesmo dia, horários quebrados).
+- Roteiro sugerido (todas as telas já conhecidas): painel (faixas de bateria e backup, Hoje,
+  atalhos) → novo pet (data exata ou idade aproximada, microchip em grupos de 3) → perfil
+  (Resumo, Saúde: vacinas em dia/atrasada, peso com gráfico, consulta; Rotina: plano de
+  alimentação com estoque, passeio com cronômetro e marcações, cuidados; Fotos) → cartão de
+  emergência → Agenda (calendário, filtro por pet, lembrete atrasado em laranja, marcar como
+  feito → "Registrar o cuidado") → Compartilhar (backup com senha, ficha PDF, abrir arquivo) →
+  Tutor e Preferências ("Lembretes não chegam?") → despedida e memorial (lilás, linha do tempo).
 
 ## Teste no emulador (Android Studio)
 
@@ -105,7 +144,17 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
 - Se o Expo Go perder o servidor: `adb reverse tcp:8082 tcp:8082` e
   `adb shell am start -a android.intent.action.VIEW -d exp://127.0.0.1:8082 host.exp.exponent`.
 - Parar a tarefa em segundo plano não encerra o Node do Expo: encerrar o processo da porta 8082.
-- No emulador há dados de teste fictícios (Luna, Banho, Tosa, V10).
+- O `npx expo start --go --android` instala o Expo Go sozinho num emulador novo. Depois de mudar
+  o código, às vezes é preciso recarregar pelo menu do Expo Go (engrenagem flutuante → Reload).
+- Para o Claude navegar sem tirar print a cada passo: `adb shell uiautomator dump /sdcard/ui.xml`
+  + `adb exec-out cat /sdcard/ui.xml` dá os textos e as posições para `adb shell input tap x y`.
+  No Git Bash, usar `MSYS_NO_PATHCONV=1` (senão `/sdcard` vira caminho do Windows). `adb shell
+  input text` não digita acentos (os dados ficam "Vermifugo", "Racao"); espaço é `%s`. Fechar o
+  teclado (`input keyevent 4`) depois de cada campo, senão os toques seguintes erram o alvo.
+- Dados fictícios no emulador em 2026-12-07 (ficam no emulador, não no repositório): tutora Ana
+  Souza; Luna (cachorra, Border Collie, microchip 985 112 004 567 890, V10 em dia, antirrábica
+  atrasada, pesos 18,2 e 18,9 kg, check-up 15/12, plano de ração, passeio de 35 min, banho);
+  Mingau (gato, ~7 anos) no memorial. Num computador novo, o emulador começa vazio.
 - Material da apresentação do grupo num doc do Claude ("Ajuda Pet — material para a
   apresentação"), com prints feitos no emulador com dados fictícios (Ana Souza, Luna, Mingau).
 
