@@ -177,7 +177,9 @@ export default function PerfilPet() {
             valor={peso.atual ? formatarPeso(peso.atual.pesoG, unidadePeso) : 'Sem pesagem'}
             detalhe={
               peso.variacao !== null ? (
-                <Texto variante="legenda">{formatarDiferenca(peso.variacao, unidadePeso)} em 6 meses</Texto>
+                <Texto variante="legenda">
+                  {formatarDiferenca(peso.variacao, unidadePeso)} nos últimos 6 meses
+                </Texto>
               ) : null
             }
             aoPressionar={() => abrirSaude('peso')}

@@ -133,7 +133,10 @@ export function montarTabelasFicha(todas, petIds, secoes) {
   return saida;
 }
 
-/** Troca caminhos de arquivo por "arquivos/<nome>". Linhas cujo arquivo obrigatório sumiu são omitidas. */
+/**
+ * Troca caminhos de arquivo por "arquivos/<nome>". Linhas cujo arquivo obrigatório sumiu são omitidas.
+ * semArquivo = registros ainda ativos com algum arquivo faltando.
+ */
 export function referenciarArquivos(tabelas, nomeadorDeArquivo) {
   const saida = {};
   let semArquivo = 0;
@@ -147,6 +150,7 @@ export function referenciarArquivos(tabelas, nomeadorDeArquivo) {
     for (const linha of linhas) {
       const nova = { ...linha };
       let descartar = false;
+      let faltou = false;
       for (const coluna of spec.arquivos) {
         const uri = linha[coluna];
         if (!uri) continue;
@@ -154,8 +158,11 @@ export function referenciarArquivos(tabelas, nomeadorDeArquivo) {
         if (ref) nova[coluna] = ref;
         else if (spec.obrigatorios?.includes(coluna)) descartar = true;
         else nova[coluna] = null;
-        if (!ref) semArquivo += 1;
+        if (!ref) faltou = true;
       }
+      // Conta uma vez por registro (foto e miniatura são a mesma foto). Registro já excluído
+      // não conta: os arquivos dele foram apagados de propósito.
+      if (faltou && !linha.excluido_em) semArquivo += 1;
       if (!descartar) saida[nome].push(nova);
     }
   }

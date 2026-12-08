@@ -174,7 +174,30 @@ describe('arquivos no pacote', () => {
     expect(tabelas.pets[0].foto_uri).toBe('arquivos/aa.jpg');
     expect(tabelas.anexos_consulta.map((a) => a.id)).toEqual(['anx-pub-01']);
     expect(tabelas.fotos).toEqual([]);
-    expect(semArquivo).toBe(3);
+    // Um anexo e uma foto (a foto e a miniatura contam como uma só).
+    expect(semArquivo).toBe(2);
+  });
+
+  it('foto excluída, com os arquivos já apagados, não conta como foto não encontrada', () => {
+    const fotos = [
+      {
+        id: 'f1',
+        uri: 'file:///doc/galeria/1.jpg',
+        thumb_uri: 'file:///doc/miniaturas/1.jpg',
+        excluido_em: '2026-12-07T20:00:00.000Z',
+      },
+      {
+        id: 'f2',
+        uri: 'file:///doc/galeria/2.jpg',
+        thumb_uri: 'file:///doc/miniaturas/2.jpg',
+        excluido_em: null,
+      },
+    ];
+    const { tabelas, semArquivo } = referenciarArquivos({ fotos }, (uri) =>
+      uri.endsWith('/2.jpg') ? 'arquivos/f2.jpg' : null,
+    );
+    expect(semArquivo).toBe(0);
+    expect(tabelas.fotos.map((f) => f.id)).toEqual(['f2']);
   });
 
   it('na importação, só vale referência de dentro do pacote; caminhos de fora são descartados', () => {

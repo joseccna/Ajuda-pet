@@ -90,8 +90,9 @@ export default function TelaBackup() {
           {arquivo.semArquivo > 0 ? (
             <Texto variante="legenda" cor="destaque">
               {arquivo.semArquivo}{' '}
-              {arquivo.semArquivo === 1 ? 'foto não foi encontrada' : 'fotos não foram encontradas'} e ficou
-              de fora.
+              {arquivo.semArquivo === 1
+                ? 'foto não foi encontrada e ficou de fora.'
+                : 'fotos não foram encontradas e ficaram de fora.'}
             </Texto>
           ) : null}
           <Texto variante="legenda" cor="destaque">
