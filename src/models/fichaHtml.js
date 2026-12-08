@@ -81,21 +81,35 @@ function secaoPeso(t, petId) {
   )}</section>`;
 }
 
+/** Plano em vigor (sem data de fim) e, abaixo, os planos anteriores, do mais recente ao mais antigo. */
 function secaoAlimentacao(t, petId) {
   if (!t.planos_alimentares) return '';
-  const lista = t.planos_alimentares.filter((p) => p.pet_id === petId).sort(porData('inicio'));
-  return `<section><h3>Alimentação</h3>${tabela(
-    ['Ração', 'Quantidade por refeição', 'Horários', 'Desde'],
-    lista.map((p) => [
-      p.tipo_racao,
-      `${p.quantidade_g} g`,
-      String(p.horarios ?? '')
-        .split(',')
-        .filter(Boolean)
-        .join(', '),
-      formatarDataBR(p.inicio),
-    ]),
-  )}</section>`;
+  const lista = t.planos_alimentares.filter((p) => p.pet_id === petId);
+  if (lista.length === 0) return `<section><h3>Alimentação</h3>${tabela([], [])}</section>`;
+  const colunas = (p) => [
+    p.tipo_racao,
+    `${p.quantidade_g} g`,
+    String(p.horarios ?? '')
+      .split(',')
+      .filter(Boolean)
+      .join(', '),
+  ];
+  const cabecalhos = ['Ração', 'Quantidade por refeição', 'Horários'];
+  const atuais = lista.filter((p) => !p.fim);
+  const anteriores = lista.filter((p) => p.fim).sort(porData('inicio')).reverse();
+  const blocoAtual = atuais.length
+    ? tabela(
+        [...cabecalhos, 'Em vigor desde'],
+        atuais.map((p) => [...colunas(p), formatarDataBR(p.inicio)]),
+      )
+    : '<p class="vazio">Nenhum plano em vigor.</p>';
+  const blocoAnteriores = anteriores.length
+    ? `<h4>Planos anteriores</h4>${tabela(
+        [...cabecalhos, 'Período'],
+        anteriores.map((p) => [...colunas(p), `${formatarDataBR(p.inicio)} a ${formatarDataBR(p.fim)}`]),
+      )}`
+    : '';
+  return `<section><h3>Alimentação</h3><h4>Plano atual</h4>${blocoAtual}${blocoAnteriores}</section>`;
 }
 
 function secaoCuidados(t, petId) {

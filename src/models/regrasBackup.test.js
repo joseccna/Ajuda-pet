@@ -442,4 +442,38 @@ describe('ficha em PDF (HTML)', () => {
     expect(html).not.toContain('Consultas');
     expect(html).not.toContain('segredo');
   });
+
+  it('alimentação: plano atual separado dos planos anteriores, com o período de cada um', () => {
+    const dados = dadosCompletos();
+    dados.planos_alimentares = [
+      { ...dados.planos_alimentares[0], id: 'plano-velho', inicio: '2026-11-16', fim: '2026-11-17' },
+      {
+        ...dados.planos_alimentares[0],
+        id: 'plano-novo',
+        tipo_racao: 'Light',
+        horarios: '08:00,12:00,19:00',
+        inicio: '2026-11-18',
+        fim: null,
+      },
+    ];
+    const f = montarTabelasFicha(dados, ['pet-luna-1'], ['alimentacao']);
+    const html = montarFichaHtml(f, { geradoEm: new Date(2026, 11, 7), fotos: new Map() });
+    const atual = html.slice(html.indexOf('Plano atual'), html.indexOf('Planos anteriores'));
+    const anteriores = html.slice(html.indexOf('Planos anteriores'));
+    expect(atual).toContain('Em vigor desde');
+    expect(atual).toContain('Light');
+    expect(atual).toContain('08:00, 12:00, 19:00');
+    expect(atual).toContain('18/11/2026');
+    expect(atual).not.toContain('Premium');
+    expect(anteriores).toContain('Premium');
+    expect(anteriores).toContain('16/11/2026 a 17/11/2026');
+  });
+
+  it('alimentação: sem planos anteriores, mostra só o plano atual', () => {
+    const f = montarTabelasFicha(dadosCompletos(), ['pet-luna-1'], ['alimentacao']);
+    const html = montarFichaHtml(f, { geradoEm: new Date(2026, 11, 7), fotos: new Map() });
+    expect(html).toContain('Plano atual');
+    expect(html).toContain('Em vigor desde');
+    expect(html).not.toContain('Planos anteriores');
+  });
 });

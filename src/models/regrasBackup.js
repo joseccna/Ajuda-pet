@@ -88,7 +88,7 @@ export function especDaTabela(nome) {
 export const SECOES_FICHA = [
   { chave: 'vacinas', rotulo: 'Vacinas', detalhe: 'Cada vacina com o histórico de doses', padrao: true },
   { chave: 'peso', rotulo: 'Peso', detalhe: 'Histórico de pesagens', padrao: true },
-  { chave: 'alimentacao', rotulo: 'Alimentação', detalhe: 'Plano alimentar atual', padrao: true },
+  { chave: 'alimentacao', rotulo: 'Alimentação', detalhe: 'Plano atual e planos anteriores', padrao: true },
   { chave: 'cuidados', rotulo: 'Cuidados', detalhe: 'Banho, tosa e outros cuidados', padrao: true },
   {
     chave: 'consultas',
