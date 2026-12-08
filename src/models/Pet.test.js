@@ -54,6 +54,16 @@ describe('Pet', () => {
     expect(new Pet({ nome: 'Thor', sexo: 'macho' }).deNome).toBe('do Thor');
     expect(new Pet({ nome: 'Pipoca' }).deNome).toBe('de Pipoca');
   });
+  it('monta "a Luna", "o Mingau" e só "Pipoca" quando o sexo não foi informado', () => {
+    expect(new Pet({ nome: 'Luna', sexo: 'femea' }).oNome).toBe('a Luna');
+    expect(new Pet({ nome: ' Mingau ', sexo: 'macho' }).oNome).toBe('o Mingau');
+    expect(new Pet({ nome: 'Pipoca' }).oNome).toBe('Pipoca');
+  });
+  it('monta "pela Luna", "pelo Mingau" e "por Pipoca"', () => {
+    expect(new Pet({ nome: 'Luna', sexo: 'femea' }).porNome).toBe('pela Luna');
+    expect(new Pet({ nome: 'Mingau', sexo: 'macho' }).porNome).toBe('pelo Mingau');
+    expect(new Pet({ nome: 'Pipoca', sexo: 'desconhecido' }).porNome).toBe('por Pipoca');
+  });
 
   it('mostra "Idade desconhecida" sem nascimento', () => {
     expect(new Pet({ nome: 'A' }).resumo).toBe('Cachorro • Idade desconhecida');

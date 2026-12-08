@@ -125,7 +125,7 @@ export function SecaoFotos({ pet, irPara, recarregarPet }) {
     Alert.alert(
       ids.length === 1 ? 'Excluir esta foto?' : `Excluir ${ids.length} fotos?`,
       incluiCapa
-        ? `A foto de capa está entre elas: ${pet.nome} ficará sem foto. Não dá para desfazer.`
+        ? `A foto de capa está entre elas: ${pet.oNome} ficará sem foto. Não dá para desfazer.`
         : 'Não dá para desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },

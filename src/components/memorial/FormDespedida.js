@@ -58,7 +58,7 @@ export function FormDespedida({ pet, aoSalvar, aoAgoraNao }) {
           cor="primarioTexto"
           accessibilityRole="header"
         >
-          {editando ? `Memorial ${pet.deNome}` : `Sentimos muito por ${pet.nome}`}
+          {editando ? `Memorial ${pet.deNome}` : `Sentimos muito ${pet.porNome}`}
         </Texto>
         <Texto style={{ textAlign: 'center' }}>
           Quando você quiser, vamos guardar as lembranças com carinho. Sem pressa.
@@ -81,7 +81,7 @@ export function FormDespedida({ pet, aoSalvar, aoAgoraNao }) {
       <Campo
         rotulo="Mensagem de homenagem"
         multilinha
-        placeholder={`Escreva algumas palavras sobre ${pet.nome}`}
+        placeholder={`Escreva algumas palavras sobre ${pet.oNome}`}
         guia
         maxLength={LIMITE_HOMENAGEM}
         value={e.mensagem}
@@ -95,8 +95,10 @@ export function FormDespedida({ pet, aoSalvar, aoAgoraNao }) {
 
       <View style={[styles.nota, { backgroundColor: paleta.destaqueSuave }]}>
         <Texto variante="legenda" cor="destaque">
-          Os lembretes {pet.deNome} ficam pausados e {pet.nome} sai da lista de pets. Nada é apagado: as fotos, a
-          carteirinha e o histórico continuam guardados, e você pode desfazer isso quando quiser.
+          Os lembretes {pet.deNome} ficam pausados e{' '}
+          {pet.sexo === 'femea' ? 'ela' : pet.sexo === 'macho' ? 'ele' : pet.nome.trim()} sai da lista de pets.
+          Nada é apagado: as fotos, a carteirinha e o histórico continuam guardados, e você pode desfazer isso
+          quando quiser.
         </Texto>
       </View>
 

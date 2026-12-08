@@ -23,7 +23,7 @@ export default function EditarPet() {
     // Quem exclui um pet que partiu perde fotos e histórico: oferece o memorial antes.
     const mensagem = pet.falecido
       ? 'O cadastro some da lista. Esta ação não pode ser desfeita pelo app.'
-      : `O cadastro e tudo ${pet.deNome} somem do app: fotos, vacinas e histórico. Esta ação não pode ser desfeita pelo app.\n\nSe ${pet.nome} partiu, você pode guardar as lembranças no memorial. Lá nada se perde.`;
+      : `O cadastro e tudo ${pet.deNome} somem do app: fotos, vacinas e histórico. Esta ação não pode ser desfeita pelo app.\n\nSe ${pet.oNome} partiu, você pode guardar as lembranças no memorial. Lá nada se perde.`;
     const excluir = {
       text: 'Excluir',
       style: 'destructive',

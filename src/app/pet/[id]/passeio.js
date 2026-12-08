@@ -166,7 +166,7 @@ export default function PasseioDoPet() {
         <View style={styles.centro}>
           <Avatar uri={pet.fotoUri} nome={pet.nome} tamanho={96} />
           <Texto variante="subtitulo" style={{ textAlign: 'center' }}>
-            Pronto para passear com {pet.nome}?
+            Pronto para passear com {pet.oNome}?
           </Texto>
           <Texto variante="legenda" style={{ textAlign: 'center' }}>
             O tempo continua contando com a tela bloqueada.

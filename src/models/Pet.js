@@ -61,6 +61,18 @@ export class Pet extends BaseModel {
     return `${prep} ${this.nome.trim()}`;
   }
 
+  /** "a Luna", "o Thor" ou só "Pipoca" (sexo não informado), para frases como "Se a Luna partiu". */
+  get oNome() {
+    const artigo = this.sexo === 'femea' ? 'a ' : this.sexo === 'macho' ? 'o ' : '';
+    return `${artigo}${this.nome.trim()}`;
+  }
+
+  /** "pela Luna", "pelo Thor" ou "por Pipoca", para frases como "Sentimos muito pela Luna". */
+  get porNome() {
+    const prep = this.sexo === 'femea' ? 'pela' : this.sexo === 'macho' ? 'pelo' : 'por';
+    return `${prep} ${this.nome.trim()}`;
+  }
+
   /** "Ela", "Ele" ou o próprio nome quando o sexo não foi informado (para começar frases). */
   get ele() {
     if (this.sexo === 'femea') return 'Ela';

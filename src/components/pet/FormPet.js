@@ -128,7 +128,7 @@ export function FormPet({ petInicial, aoSalvar }) {
     if (petService.nomeJaExiste(pet.nome, petInicial?.id)) {
       Alert.alert(
         'Já existe um pet com esse nome',
-        `Você já cadastrou ${pet.nome.trim()}. Deseja salvar mesmo assim?`,
+        `Você já tem um pet chamado ${pet.nome.trim()}. Deseja salvar mesmo assim?`,
         [
           { text: 'Voltar', style: 'cancel' },
           { text: 'Salvar mesmo assim', onPress: () => conferirMicrochip(pet) },

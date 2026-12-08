@@ -129,7 +129,7 @@ function Pagina() {
       ) : (
         <Card>
           <Texto variante="legenda" style={{ marginBottom: espaco.md }}>
-            Que tal escrever algumas palavras sobre {pet.nome}? Fica guardado aqui, só para você.
+            Que tal escrever algumas palavras sobre {pet.oNome}? Fica guardado aqui, só para você.
           </Texto>
           <Button
             titulo="Escrever homenagem"
