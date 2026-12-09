@@ -117,24 +117,37 @@ Achados ao percorrer todas as telas no emulador em 2026-12-07, já corrigidos e 
   `pet.porNome` ("pela Luna", "pelo Mingau", "por Pipoca") em `src/models/Pet.js`, além do
   `deNome` que já existia. Usados na despedida, memorial, excluir, passeio e fotos.
 
-**Próximo passo:** subir `version` do `app.json` para 1.1.5, commitar, gerar o APK no EAS
-(precisa `npx eas-cli@latest login` ou `EXPO_TOKEN`; na máquina de 2026-12-07 não estava logado)
-e o usuário testar no celular. Com o OK: `main` = `desenvolvimento` e etiqueta `v1.1.5`.
-Depois: gravar o vídeo das funcionalidades (ver "Vídeo" abaixo).
+**Feito em 2026-12-08:** versão 1.1.5 no `app.json` (ca4c1a2) e APK no EAS: build
+0ec2cc60-771c-4379-b59b-43ede9cd9d3a, "1.1.5 (compilação 9)". Cópia em
+`Downloads\AjudaPet-1.1.5.apk`. A página dessa build no EAS abre sem login e baixa o APK
+(o usuário conferiu pelo QR code).
 
-## Vídeo das funcionalidades (pedido em 2026-12-07)
+**Próximo passo:** o usuário testar a 1.1.5 no celular. Com o OK: `main` = `desenvolvimento` e
+etiqueta `v1.1.5`.
 
-- Gravar com o **APK** (1.1.5), não com o Expo Go: no Expo Go a ficha em PDF falha ("Not
-  allowed to read file under given URL"), a aba Tutor mostra a versão do Expo Go (57.0.9) e a
-  engrenagem flutuante dele cobre botões. Usar dados fictícios limpos (os do celular do usuário
-  têm dados de teste: "Teste Câmera", 4 antipulgas no mesmo dia, horários quebrados).
-- Roteiro sugerido (todas as telas já conhecidas): painel (faixas de bateria e backup, Hoje,
-  atalhos) → novo pet (data exata ou idade aproximada, microchip em grupos de 3) → perfil
-  (Resumo, Saúde: vacinas em dia/atrasada, peso com gráfico, consulta; Rotina: plano de
-  alimentação com estoque, passeio com cronômetro e marcações, cuidados; Fotos) → cartão de
-  emergência → Agenda (calendário, filtro por pet, lembrete atrasado em laranja, marcar como
-  feito → "Registrar o cuidado") → Compartilhar (backup com senha, ficha PDF, abrir arquivo) →
-  Tutor e Preferências ("Lembretes não chegam?") → despedida e memorial (lilás, linha do tempo).
+Achado ao gravar o vídeo (não corrigido): na ficha em PDF, o título "Cuidados" pode ficar
+sozinho no fim de uma página, com a tabela na página seguinte (só aparência).
+
+## Vídeo das funcionalidades (pronto em 2026-12-08, aprovado pelo usuário)
+
+- `Downloads\AjudaPet-video-1.1.5.mp4`: 5 min 20 s, 1920x1080, para a apresentação do curso
+  (professores e colegas). Cartão de abertura, 10 cenas (celular à esquerda, "N de 10", título
+  e descrição no meio, QR code "Baixe o app" para a página da build no EAS à direita) e cartão
+  "Obrigado!" com o QR. Velocidade 0,75 do primeiro corte (pedido do usuário). Fundo creme com
+  patinhas apagadas e rodapé "Ajuda Pet · Projeto PI".
+- Gravado no emulador com o APK da 1.1.5 e dados fictícios: tutora Ana Souza, Luna (Border
+  Collie) e Mingau (gato, no memorial). Fotos dos pets do Wikimedia Commons (domínio público e
+  CC0), com crédito no cartão final.
+- Ferramentas (Python + adb + ffmpeg do winget) guardadas em
+  `Downloads\AjudaPet-video-ferramentas`: `cenas.py` (roteiro de cada cena), `drv.py` (toques
+  pelo texto do uiautomator), `rec.py` (screenrecord), `fundo.py`, `montar.py`,
+  `montar_tudo.py` e as fotos. Lições: emulador em pt-BR (`adb root`, `setprop
+  persist.sys.locale pt-BR`); no Gboard desligar correção e maiúscula automática (senão
+  "Borderô", "As Tardes"); texto com espaços vai num `input text` só; tocar no nó cuja
+  descrição é o rótulo (botão/campo), não no texto do título; a tela do cronômetro do passeio
+  não é lida pelo uiautomator (tocar por posição); o screenrecord só grava quando a tela muda
+  (na montagem usar fps=30 + tpad e mexer na barra de status antes de parar).
+- O emulador ficou em pt-BR, com modo demonstração, toques visíveis e o teclado sem correção.
 
 ## Teste no emulador (Android Studio)
 
