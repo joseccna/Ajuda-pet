@@ -95,7 +95,7 @@ Camadas: `src/models` (regras puras, testáveis), `src/database` (migrações e 
   saíam todas "1.0.0 (1)"; as compilações 6 e 7 não aparecem no EAS (canceladas/falharam). A 1.1.3
   foi APK local. O usuário testou no celular a ficha em PDF e o backup (217 KB): funcionam.
 
-## Pronto para a 1.1.5 (no `desenvolvimento`, ainda não no `main`, versão ainda 1.1.4)
+## Versão 1.1.5 (aprovada no celular em 2026-12-09, no `main` com a etiqueta `v1.1.5`)
 
 Achados ao percorrer todas as telas no emulador em 2026-12-07, já corrigidos e testados:
 - 996c7d7: o backup dizia "2 fotos não foram encontradas" depois de excluir uma foto (contava a
@@ -122,8 +122,8 @@ Achados ao percorrer todas as telas no emulador em 2026-12-07, já corrigidos e 
 `Downloads\AjudaPet-1.1.5.apk`. A página dessa build no EAS abre sem login e baixa o APK
 (o usuário conferiu pelo QR code).
 
-**Próximo passo:** o usuário testar a 1.1.5 no celular. Com o OK: `main` = `desenvolvimento` e
-etiqueta `v1.1.5`.
+2026-12-09: **1.1.5 aprovada no celular**; `main` levado ao `desenvolvimento` e etiqueta `v1.1.5`
+(ca4c1a2, o commit da versão). A próxima entrega é 1.1.6.
 
 Achado ao gravar o vídeo (não corrigido): na ficha em PDF, o título "Cuidados" pode ficar
 sozinho no fim de uma página, com a tabela na página seguinte (só aparência).
